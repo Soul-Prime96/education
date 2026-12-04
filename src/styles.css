@@ -1,0 +1,278 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+/* OpenDyslexic — self-hosted via the Fontsource CDN, toggled by AccessibilityMenu
+ * which adds/removes `font-dyslexic` on <html>. SIL Open Font License, free to use. */
+@font-face {
+  font-family: "OpenDyslexic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@latest/latin-400-normal.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@latest/latin-700-normal.woff2")
+    format("woff2");
+}
+
+@theme inline {
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-accent-warm: var(--accent-warm);
+  --color-accent-warm-foreground: var(--accent-warm-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.9rem;
+  --background: oklch(0.99 0.008 140);
+  --foreground: oklch(0.24 0.03 175);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.03 175);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.03 175);
+  --primary: oklch(0.52 0.11 178);
+  --primary-foreground: oklch(0.99 0.01 160);
+  --secondary: oklch(0.95 0.02 170);
+  --secondary-foreground: oklch(0.32 0.05 178);
+  --muted: oklch(0.96 0.012 165);
+  --muted-foreground: oklch(0.52 0.025 180);
+  --accent: oklch(0.94 0.035 165);
+  --accent-foreground: oklch(0.32 0.06 178);
+  --accent-warm: oklch(0.75 0.16 62);
+  --accent-warm-foreground: oklch(0.26 0.06 60);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0.003 247);
+  --border: oklch(0.9 0.015 175);
+  --input: oklch(0.9 0.015 175);
+  --ring: oklch(0.52 0.11 178);
+  --chart-1: oklch(0.52 0.11 178);
+  --chart-2: oklch(0.75 0.16 62);
+  --chart-3: oklch(0.6 0.118 184.704);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.97 0.012 170);
+  --sidebar-foreground: oklch(0.24 0.03 175);
+  --sidebar-primary: oklch(0.52 0.11 178);
+  --sidebar-primary-foreground: oklch(0.99 0.01 160);
+  --sidebar-accent: oklch(0.94 0.035 165);
+  --sidebar-accent-foreground: oklch(0.32 0.06 178);
+  --sidebar-border: oklch(0.9 0.015 175);
+  --sidebar-ring: oklch(0.52 0.11 178);
+
+  --gradient-hero: linear-gradient(
+    135deg,
+    oklch(0.52 0.11 178) 0%,
+    oklch(0.44 0.09 195) 55%,
+    oklch(0.58 0.13 150) 100%
+  );
+  --gradient-soft: linear-gradient(180deg, oklch(0.98 0.02 165) 0%, oklch(1 0 0) 100%);
+  --shadow-soft: 0 1px 2px oklch(0.24 0.03 175 / 0.04), 0 12px 32px -12px oklch(0.24 0.03 175 / 0.16);
+  --shadow-lift: 0 20px 50px -20px oklch(0.24 0.03 175 / 0.3);
+}
+
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Accessibility: OpenDyslexic reading mode, toggled via AccessibilityMenu. */
+  html.font-dyslexic body,
+  html.font-dyslexic h1,
+  html.font-dyslexic h2,
+  html.font-dyslexic h3,
+  html.font-dyslexic h4 {
+    font-family: "OpenDyslexic", var(--font-sans);
+  }
+
+  html.font-dyslexic body {
+    letter-spacing: 0.02em;
+    line-height: 1.75;
+  }
+
+  /* Accessibility: Bionic Reading mode makes the bolded word-prefixes clearer. */
+  html.bionic-reading b {
+    font-weight: 800;
+  }
+
+  /* Accessibility: Larger text scales the whole app, since most sizing here
+     is rem-based (relative to the root font size). */
+  html.large-text {
+    font-size: 118%;
+  }
+}
+
+/* Accessibility: High contrast mode. Overriding these custom properties
+   flips colors app-wide, since every component already reads them via
+   var(--background), var(--foreground), etc. — no per-component changes
+   needed. Uses a near-black background with bright white text and a bold
+   amber accent — still WCAG-AAA-level contrast, but reads as an intentional
+   theme rather than "the page lost its styling." Helpful for low vision,
+   light sensitivity, or general eye strain. */
+html.high-contrast {
+  --background: oklch(0.22 0.035 195);
+  --foreground: oklch(0.97 0.008 160);
+  --card: oklch(0.28 0.045 192);
+  --card-foreground: oklch(0.97 0.008 160);
+  --popover: oklch(0.28 0.045 192);
+  --popover-foreground: oklch(0.97 0.008 160);
+  --primary: oklch(0.97 0.008 160);
+  --primary-foreground: oklch(0.22 0.035 195);
+  --secondary: oklch(0.34 0.05 190);
+  --secondary-foreground: oklch(0.97 0.008 160);
+  --muted: oklch(0.34 0.05 190);
+  --muted-foreground: oklch(0.84 0.02 170);
+  --accent: oklch(0.38 0.055 188);
+  --accent-foreground: oklch(0.97 0.008 160);
+  --accent-warm: oklch(0.84 0.15 85);
+  --accent-warm-foreground: oklch(0.22 0.035 195);
+  --destructive: oklch(0.7 0.22 25);
+  --destructive-foreground: oklch(0.22 0.035 195);
+  --border: oklch(0.97 0.008 160);
+  --input: oklch(0.97 0.008 160);
+  --ring: oklch(0.84 0.15 85);
+}
+
+html.high-contrast .bg-hero-gradient {
+  background-image: none;
+  background-color: oklch(0.28 0.045 192);
+}
+
+html.high-contrast .bg-soft-gradient {
+  background-image: none;
+  background-color: oklch(0.22 0.035 195);
+}
+
+html.high-contrast *:focus-visible {
+  outline: 3px solid oklch(0.84 0.15 85);
+  outline-offset: 2px;
+}
+
+@utility bg-hero-gradient {
+  background-image: var(--gradient-hero);
+}
+
+@utility bg-soft-gradient {
+  background-image: var(--gradient-soft);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
